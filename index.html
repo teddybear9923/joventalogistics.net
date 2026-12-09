@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joventa Logistics – Prijevoz i logistika bez zastoja</title>
+<meta name="description" content="Joventa Logistics organizira cestovni prijevoz, skladištenje i distribuciju robe – pouzdano, pregledno i s jednom kontakt osobom.">
+<meta property="og:title" content="Joventa Logistics – Prijevoz i logistika bez zastoja">
+<meta property="og:description" content="Cestovni prijevoz, skladištenje i distribucija.">
+<meta property="og:url" content="https://joventalogistics.net/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#23262B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323262B'/%3E%3Cpath d='M6 22h20M6 22l6-12h8l6 12' stroke='%23FFC20E' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --asfalt: #23262B;
+    --noc: #191B1F;
+    --signal: #FFC20E;
+    --beton: #8A8F98;
+    --kreda: #F4F5F2;
+    --din: "DIN Alternate", "DIN Condensed", "Bahnschrift", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --tekst: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+    --rub: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--asfalt); color: var(--kreda); font: 400 1.0625rem/1.6 var(--tekst); }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+
+  [data-zentrale]:empty { display: none; }
+  .red:not(:has([data-zentrale]:not(:empty))) { display: none; }
+
+  .traka { height: 14px; background: repeating-linear-gradient(-45deg, var(--signal) 0 14px, var(--noc) 14px 28px); }
+
+  .zaglavlje { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem var(--rub); border-bottom: 1px solid rgba(244, 245, 242, .12); }
+  .marka { font: 700 1.35rem/1 var(--din); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+  .marka span { color: var(--signal); }
+  .zaglavlje nav { display: flex; gap: 1.8rem; font: 600 1rem var(--din); letter-spacing: .05em; text-transform: uppercase; }
+  .zaglavlje nav a { text-decoration: none; color: var(--beton); }
+  .zaglavlje nav a:hover { color: var(--signal); }
+
+  /* Uvod s mapom ruta */
+  .uvod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; padding: clamp(3rem, 8vh, 6rem) var(--rub); }
+  .uvod h1 { font: 700 clamp(3rem, 7.5vw, 6.8rem)/.92 var(--din); text-transform: uppercase; letter-spacing: -.01em; }
+  .uvod h1 .zuto { color: var(--signal); display: block; }
+  .uvod p { margin-top: 1.6rem; max-width: 30rem; color: #C9CCD1; font-size: 1.15rem; }
+  .gumb { display: inline-block; margin-top: 2rem; padding: 1rem 1.6rem; background: var(--signal); color: var(--noc); font: 700 1.05rem var(--din); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%); }
+  .gumb:hover { background: var(--kreda); }
+  .karta { width: 100%; height: auto; }
+  .karta .cesta { stroke: rgba(244, 245, 242, .22); stroke-width: 2; fill: none; }
+  .karta .ruta { stroke: var(--signal); stroke-width: 2.5; fill: none; stroke-dasharray: 8 10; animation: tok 2.4s linear infinite; }
+  .karta .cvor { fill: var(--asfalt); stroke: var(--kreda); stroke-width: 2; }
+  .karta .cvor.glavni { fill: var(--signal); stroke: none; }
+  .karta .posiljka { fill: var(--kreda); }
+  @keyframes tok { to { stroke-dashoffset: -36; } }
+
+  /* Usluge */
+  .usluge { background: var(--kreda); color: var(--noc); padding: clamp(4rem, 10vh, 7rem) var(--rub); }
+  .naslov { font: 700 clamp(2.4rem, 5vw, 4.2rem)/1 var(--din); text-transform: uppercase; margin-bottom: 2.5rem; }
+  .mreza { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 4px solid var(--noc); }
+  .mreza article { padding: 1.6rem 1.4rem 2rem 0; border-right: 1px solid #C9CCD1; }
+  .mreza article + article { padding-left: 1.4rem; }
+  .mreza article:last-child { border-right: 0; }
+  .mreza svg { width: 2.6rem; height: 2.6rem; margin-bottom: 1.2rem; }
+  .mreza h3 { font: 700 1.45rem/1.1 var(--din); text-transform: uppercase; margin-bottom: .6rem; }
+  .mreza p { color: #4A4F57; }
+
+  /* Postupak */
+  .postupak { padding: clamp(4rem, 10vh, 7rem) var(--rub); }
+  .koraci { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: k; }
+  .koraci li { counter-increment: k; background: var(--noc); padding: 1.6rem; border-top: 4px solid var(--signal); }
+  .koraci li::before { content: "0" counter(k); display: block; font: 700 2.8rem/1 var(--din); color: var(--signal); margin-bottom: 1rem; }
+  .koraci h3 { font: 700 1.3rem var(--din); text-transform: uppercase; margin-bottom: .4rem; }
+  .koraci p { color: #B4B8BF; font-size: 1rem; }
+
+  /* Kontakt */
+  .kontakt { background: var(--signal); color: var(--noc); padding: clamp(4rem, 10vh, 7rem) var(--rub); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+  .kontakt h2 { font: 700 clamp(2.6rem, 6vw, 5.4rem)/.95 var(--din); text-transform: uppercase; }
+  .kontakt .posta { display: inline-block; margin-top: 1.4rem; font: 700 clamp(1.3rem, 2.4vw, 1.9rem) var(--din); color: var(--noc); text-underline-offset: .2em; overflow-wrap: anywhere; }
+  .kontakt .podaci { display: grid; gap: .2rem; font-weight: 600; }
+
+  .podnozje { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.4rem var(--rub); background: var(--noc); color: var(--beton); font: 600 .95rem var(--din); letter-spacing: .04em; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .uvod, .kontakt { grid-template-columns: 1fr; }
+    .mreza, .koraci { grid-template-columns: 1fr 1fr; }
+    .mreza article:nth-child(2) { border-right: 0; }
+    .mreza article:nth-child(3) { padding-left: 0; }
+  }
+  @media (max-width: 560px) {
+    .zaglavlje nav a:not(.uvijek) { display: none; }
+    .mreza, .koraci { grid-template-columns: 1fr; }
+    .mreza article, .mreza article + article { padding-left: 0; border-right: 0; border-bottom: 1px solid #C9CCD1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .karta .ruta { animation: none; }
+    .karta .posiljka { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="traka" aria-hidden="true"></div>
+<header class="zaglavlje">
+  <a class="marka" href="#">Joventa <span>Logistics</span></a>
+  <nav aria-label="Navigacija">
+    <a href="#usluge">Usluge</a>
+    <a href="#postupak">Postupak</a>
+    <a class="uvijek" href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+  <section class="uvod" aria-labelledby="naslov">
+    <div>
+      <h1 id="naslov">Roba u pokretu. <span class="zuto">Bez zastoja.</span></h1>
+      <p>Organiziramo cestovni prijevoz, skladištenje i distribuciju – s jasnim rokovima i jednom osobom koja zna gdje je vaša pošiljka.</p>
+      <a class="gumb" href="#kontakt">Zatražite ponudu</a>
+    </div>
+    <svg class="karta" viewBox="0 0 520 380" role="img" aria-label="Apstraktna karta ruta s pošiljkama u kretanju">
+      <path class="cesta" d="M40 300 L150 240 L260 260 L380 170 L480 90"/>
+      <path class="cesta" d="M60 80 L150 240 L230 120 L380 170 L470 320"/>
+      <path class="cesta" d="M230 120 L340 50 L480 90"/>
+      <path class="cesta" d="M260 260 L330 340 L470 320"/>
+      <path id="r1" class="ruta" d="M40 300 L150 240 L260 260 L380 170 L480 90"/>
+      <path id="r2" class="ruta" d="M60 80 L150 240 L230 120 L340 50 L480 90" style="animation-duration:3.2s"/>
+      <path id="r3" class="ruta" d="M230 120 L380 170 L470 320" style="animation-duration:2s"/>
+      <g>
+        <circle class="cvor" cx="40" cy="300" r="7"/><circle class="cvor" cx="60" cy="80" r="7"/>
+        <circle class="cvor glavni" cx="150" cy="240" r="10"/><circle class="cvor" cx="230" cy="120" r="7"/>
+        <circle class="cvor" cx="260" cy="260" r="7"/><circle class="cvor glavni" cx="380" cy="170" r="10"/>
+        <circle class="cvor" cx="340" cy="50" r="7"/><circle class="cvor" cx="480" cy="90" r="7"/>
+        <circle class="cvor" cx="470" cy="320" r="7"/><circle class="cvor" cx="330" cy="340" r="7"/>
+      </g>
+      <rect class="posiljka" x="-7" y="-5" width="14" height="10" rx="2"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#r1"/></animateMotion></rect>
+      <rect class="posiljka" x="-7" y="-5" width="14" height="10" rx="2"><animateMotion dur="12s" repeatCount="indefinite" rotate="auto" begin="-4s"><mpath href="#r2"/></animateMotion></rect>
+      <rect class="posiljka" x="-7" y="-5" width="14" height="10" rx="2"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" begin="-2s"><mpath href="#r3"/></animateMotion></rect>
+    </svg>
+  </section>
+
+  <section class="usluge" id="usluge" aria-labelledby="usluge-naslov">
+    <h2 class="naslov" id="usluge-naslov">Što radimo</h2>
+    <div class="mreza">
+      <article>
+        <svg viewBox="0 0 40 40" fill="none" stroke="#191B1F" stroke-width="2.5" aria-hidden="true"><path d="M3 28V12h20v16M23 18h8l6 6v4H23"/><circle cx="11" cy="30" r="3"/><circle cx="30" cy="30" r="3"/></svg>
+        <h3>Cestovni prijevoz</h3>
+        <p>Prijevoz cijelih i djelomičnih tereta, domaći i međunarodni.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 40 40" fill="none" stroke="#191B1F" stroke-width="2.5" aria-hidden="true"><path d="M4 16 20 6l16 10v18H4z"/><path d="M12 34V22h16v12"/></svg>
+        <h3>Skladištenje</h3>
+        <p>Sigurno skladištenje i pregled zaliha u svakom trenutku.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 40 40" fill="none" stroke="#191B1F" stroke-width="2.5" aria-hidden="true"><circle cx="20" cy="20" r="4"/><path d="M20 4v8M20 28v8M4 20h8M28 20h8"/></svg>
+        <h3>Distribucija</h3>
+        <p>Dostava od skladišta do vaših kupaca, planirana po rutama.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 40 40" fill="none" stroke="#191B1F" stroke-width="2.5" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="2"/><path d="M12 14h16M12 20h16M12 26h10"/></svg>
+        <h3>Organizacija</h3>
+        <p>Planiranje, dokumentacija i koordinacija cijelog lanca.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="postupak" id="postupak" aria-labelledby="postupak-naslov">
+    <h2 class="naslov" id="postupak-naslov">Kako radimo</h2>
+    <ol class="koraci">
+      <li><h3>Upit</h3><p>Pošaljete nam što, odakle i kamo treba prevesti.</p></li>
+      <li><h3>Ponuda</h3><p>Dobivate jasnu ponudu s rokovima i cijenom.</p></li>
+      <li><h3>Prijevoz</h3><p>Organiziramo utovar, prijevoz i dokumentaciju.</p></li>
+      <li><h3>Isporuka</h3><p>Javljamo vam čim je roba stigla na odredište.</p></li>
+    </ol>
+  </section>
+
+  <section class="kontakt" id="kontakt" aria-labelledby="kontakt-naslov">
+    <div>
+      <h2 id="kontakt-naslov">Imate teret? Javite se.</h2>
+      <a class="posta" data-zentrale="email" href="mailto:upiti@joventalogistics.net">upiti@joventalogistics.net</a>
+    </div>
+    <div class="podaci">
+      <p class="red"><span data-zentrale="firma">Joventa Logistics</span></p>
+      <p class="red"><span data-zentrale="ansprechpartner"></span></p>
+      <p class="red"><span data-zentrale="adresse"></span></p>
+      <p class="red"><span data-zentrale="stadt"></span></p>
+      <p class="red"><span data-zentrale="land"></span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="podnozje">
+  <span>© <span data-zentrale="firma">Joventa Logistics</span></span>
+  <a href="/impressum.html">Pravne informacije</a>
+</footer>
+<div class="traka" aria-hidden="true"></div>
+</body>
+</html>
